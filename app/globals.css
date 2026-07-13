@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-paper: #fdfcf7;
+  --color-paper-soft: #faf8f1;
+  --color-ink: #1c2541;
+  --color-ink-soft: #3a4668;
+  --color-highlight: #ffe066;
+  --color-highlight-strong: #ffd23f;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--color-paper);
+  --color-paper-soft: var(--color-paper-soft);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-highlight: var(--color-highlight);
+  --color-highlight-strong: var(--color-highlight-strong);
+  --font-hand: var(--font-hand);
+  --font-body: var(--font-body);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-paper);
+}
+
+/* Slight, deliberate imperfection so cards feel handled rather than templated. */
+.tilt-1 { transform: rotate(-1.1deg); }
+.tilt-2 { transform: rotate(0.8deg); }
+.tilt-3 { transform: rotate(-0.6deg); }
+.tilt-4 { transform: rotate(1.2deg); }
+.tilt-0 { transform: rotate(0deg); }
+
+.paper-card {
+  background-color: var(--color-paper);
+  box-shadow:
+    0 1px 2px rgba(28, 37, 65, 0.06),
+    0 6px 16px -8px rgba(28, 37, 65, 0.18);
+}
+
+/* Highlighter-marker emphasis, used sparingly on the active/expanded item only. */
+.ink-highlight {
+  background-image: linear-gradient(180deg, transparent 58%, var(--color-highlight) 58%, var(--color-highlight-strong) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  padding: 0 0.15em;
+}
+
+/* Soft pencil-line divider — not a hard rule. */
+.pencil-divider {
+  border: none;
+  height: 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='10' viewBox='0 0 400 10'%3E%3Cpath d='M2 6 C 40 2, 80 8, 120 5 S 200 2, 240 6 S 320 8, 398 4' stroke='%233a4668' stroke-width='1' fill='none' stroke-linecap='round' opacity='0.35'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 400px 10px;
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
 }
